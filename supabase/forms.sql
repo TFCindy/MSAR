@@ -2,6 +2,8 @@
 -- Safe to re-run: it only creates what is missing.
 -- The website uses the public *publishable* key, so Row Level Security must allow
 -- anonymous INSERT only — never SELECT, UPDATE or DELETE.
+-- Newer Supabase projects do not grant table access to the website automatically,
+-- so each table also gets an explicit `grant insert … to anon`.
 
 -- 1) Membership applications (this table already exists on the live project)
 create table if not exists public.join_requests (
@@ -20,6 +22,7 @@ alter table public.join_requests enable row level security;
 drop policy if exists "Website can submit join requests" on public.join_requests;
 create policy "Website can submit join requests"
   on public.join_requests for insert to anon with check (true);
+grant insert on public.join_requests to anon, authenticated;
 
 -- 2) Contact form messages (new)
 create table if not exists public.contact_messages (
@@ -35,6 +38,7 @@ alter table public.contact_messages enable row level security;
 drop policy if exists "Website can submit contact messages" on public.contact_messages;
 create policy "Website can submit contact messages"
   on public.contact_messages for insert to anon with check (true);
+grant insert on public.contact_messages to anon, authenticated;
 
 -- Read submissions in the Supabase Table Editor (authenticated dashboard access).
 
@@ -58,6 +62,7 @@ alter table public.event_registrations enable row level security;
 drop policy if exists "Website can submit event registrations" on public.event_registrations;
 create policy "Website can submit event registrations"
   on public.event_registrations for insert to anon with check (true);
+grant insert on public.event_registrations to anon, authenticated;
 
 -- Handy view for exporting a clean list per event (Table Editor → event_registrations_flat → Export CSV)
 create or replace view public.event_registrations_flat

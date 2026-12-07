@@ -9,10 +9,12 @@ ogType: article
 {%- set reg = (registrationUrl or ('/events/' + page.fileSlug + '/register/' if (registrationForm and registrationForm.enabled) else '')) -%}
 <article>
 <section class="event-hero" data-event-start="{{ e | startISO }}" data-event-end="{{ e | endISO }}" data-status-mode="{{ 'manual' if series else (status or 'auto') }}">
-  <div class="bg">{% if cover %}<img src="{{ cover }}" alt="" loading="eager" fetchpriority="high" sizes="100vw" data-parallax="0.12">{% else %}{{ genCover(e) }}{% endif %}</div>
+  {%- set heroSrc = (heroImage if heroImage else cover) -%}
+  <div class="bg">{% if heroSrc and heroSrc != 'generated' %}<img src="{{ heroSrc }}" alt="" loading="eager" fetchpriority="high" sizes="100vw" data-parallax="0.12">{% else %}{{ genCover(e) }}{% endif %}</div>
   <div class="container">
     <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/events/">Events</a></li><li><span aria-current="page">{{ title | truncate(40) }}</span></li></ol></nav>
     <div class="chips">{{ statusBadge(e) }}<span class="chip chip--glass">{{ category }}</span>{% for p in partners %}<span class="chip chip--glass">with {{ p }}</span>{% endfor %}</div>
+    {% if subtitle %}<p class="eyebrow event-subtitle">{{ subtitle }}</p>{% endif %}
     <h1>{{ title }}</h1>
     <p class="lede" style="color:rgba(255,255,255,.85);margin-top:16px;max-width:62ch">{{ summary }}</p>
   </div>
@@ -21,11 +23,40 @@ ogType: article
 <section class="section section--paper">
   <div class="container event-layout">
     <div>
+      {% if poster and posterFirst %}
+      <div class="event-intro">
+        <figure class="event-flyer" data-lightbox data-reveal="zoom">
+          {{ galleryItem(poster, posterAlt or title, "", "", "(max-width: 760px) 92vw, 360px") }}
+          <figcaption>Official event flyer · tap to enlarge</figcaption>
+        </figure>
+        <div class="prose event-intro-text">{{ content | safe }}</div>
+      </div>
+      {% else %}
       <div class="prose">{{ content | safe }}</div>
+      {% endif %}
+
+      {% if keyFacts or phases %}
+      <div class="how-it-works mt-l">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h3">How the {{ 'competition' if category == 'Competition' else 'event' }} works</h2>
+        {% if keyFacts and keyFacts.length %}
+        <div class="keyfacts mt-s" data-reveal-group>
+          {% for k in keyFacts %}<div class="keyfact" data-reveal><span class="ico">{{ icon(k.icon or 'check') }}</span><small>{{ k.label }}</small><strong>{{ k.value }}</strong></div>{% endfor %}
+        </div>
+        {% endif %}
+        {% if phases and phases.length %}
+        <ol class="phases mt-m" data-reveal-group>
+          {% for ph in phases %}<li data-reveal><span class="phase-when">{{ ph.when }}</span><div><h3>{{ ph.title }}</h3><p>{{ ph.text }}</p></div></li>{% endfor %}
+        </ol>
+        {% endif %}
+        {% if recognition %}<div class="recognition mt-m" data-reveal><span class="ico">{{ icon('award') }}</span><div><small>Recognition</small><strong>{{ recognition }}</strong></div></div>{% endif %}
+        {% if callout %}<p class="note mt-m">{{ icon('sparkle') }}<span>{{ callout }}</span></p>{% endif %}
+      </div>
+      {% endif %}
 
       {% if highlights and highlights.length %}
       <div class="panel mt-m" data-reveal>
-        <h2 class="h4">What you'll gain</h2>
+        <h2 class="h4">{{ "What you'll gain" if isUpcoming else "Session highlights" }}</h2>
         <ol class="gain-list">{% for h in highlights %}<li>{{ h }}</li>{% endfor %}</ol>
       </div>
       {% endif %}
@@ -34,7 +65,7 @@ ogType: article
       <div class="mt-m"><p class="eyebrow">Tools &amp; topics</p><div class="chips mt-s">{% for t in tools %}<span class="tag">{{ t }}</span>{% endfor %}</div></div>
       {% endif %}
 
-      {% if poster %}
+      {% if poster and not posterFirst %}
       <div class="mt-l" data-reveal>
         <p class="eyebrow">Event flyer</p>
         <div class="mt-s" data-lightbox><div class="event-poster-inline">{{ galleryItem(poster, posterAlt or title, "", "", "(max-width: 640px) 100vw, 420px") }}</div></div>
@@ -52,7 +83,12 @@ ogType: article
         <div class="fact"><span class="ico">{{ icon('tag') }}</span><div><small>Category</small><strong>{{ category }}</strong></div></div>
       </div>
 
-      {% if isUpcoming %}
+      {% if participationNote %}
+      <div class="panel panel-navy">
+        <h2>How to take part</h2>
+        <p class="note" style="color:var(--navy-200)">{{ icon('info') }}<span>{{ participationNote }}</span></p>
+      </div>
+      {% elif isUpcoming %}
       <div class="panel panel-navy" data-hide-when-started="{{ e | endISO }}">
         <h2>Join this session</h2>
         <div class="countdown-lg mt-s" data-countdown="{{ e | startISO }}" hidden aria-label="Time until the event starts">
@@ -121,7 +157,7 @@ ogType: article
   "eventStatus": "https://schema.org/EventCancelled" if st == "cancelled" else ("https://schema.org/EventPostponed" if st == "postponed" else "https://schema.org/EventScheduled"),
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": { "@type": "Place", "name": location, "address": { "@type": "PostalAddress", "streetAddress": location, "addressLocality": "Kigali", "addressCountry": "RW" } },
-  "image": [ (cover or poster or site.ogImage) | absoluteUrl(site.url) ],
+  "image": [ (poster or cover or site.ogImage) | absoluteUrl(site.url) ],
   "url": page.url | absoluteUrl(site.url),
   "isAccessibleForFree": true,
   "organizer": { "@type": "Organization", "name": site.fullName, "url": site.url },

@@ -33,6 +33,7 @@ collections:
     sortable_fields: [startDate, title, category]
     fields:
       - { name: title, label: Title, widget: string }
+      - { name: subtitle, label: Subtitle (optional), widget: string, required: false, hint: "Shown above the title on the event page, e.g. Applied Mathematics Competition" }
       - { name: summary, label: Short summary (cards & previews), widget: text, hint: "One or two sentences, ideally under 180 characters." }
       - name: category
         label: Category
@@ -61,6 +62,14 @@ collections:
       - { name: coverAlt, label: Cover photo description (for accessibility), widget: string, required: false }
       - { name: poster, label: Flyer / poster (optional), widget: image, required: false }
       - { name: posterAlt, label: Flyer description, widget: string, required: false }
+      - { name: posterFirst, label: "Feature the flyer at the top of the event page", widget: boolean, default: false, required: false }
+      - name: coverPosition
+        label: Cover crop on cards
+        widget: select
+        required: false
+        hint: "Use “Top” when the cover is a portrait flyer, so cards show its title area."
+        options: [{ label: Centre, value: "" }, { label: Top, value: top }, { label: Bottom, value: bottom }]
+      - { name: heroImage, label: "Event page banner image (optional)", widget: string, required: false, hint: "Leave empty to use the cover photo. Type generated for a plain branded navy banner (best when the cover is a flyer)." }
       - { name: registrationUrl, label: Registration link, widget: string, required: false, hint: "Google Form, Jobra, Eventbrite… Shown as a “Register now” button while the event is upcoming." }
       - { name: registrationNote, label: Registration note (when no link yet), widget: string, required: false }
       - name: registrationForm
@@ -114,6 +123,27 @@ collections:
         display_fields: [title]
         multiple: true
         required: false
+      - { name: participationNote, label: "How to take part (information-only events)", widget: text, required: false, hint: "Fill this for events with NO registration. It replaces the sign-up panel, so no registration buttons are shown." }
+      - name: keyFacts
+        label: "How it works: key facts"
+        widget: list
+        required: false
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - { name: icon, label: Icon, widget: select, options: [clock, users, check, calendar, award, pin, chart, sigma, globe, flask, compass, briefcase, book, sparkle] }
+          - { name: label, label: Label, widget: string }
+          - { name: value, label: Value, widget: string }
+      - name: phases
+        label: "How it works: timeline"
+        widget: list
+        required: false
+        summary: "{{fields.when}} — {{fields.title}}"
+        fields:
+          - { name: when, label: "When (e.g. Week 1)", widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Description, widget: text }
+      - { name: recognition, label: "Recognition / awards", widget: string, required: false }
+      - { name: callout, label: Highlighted note, widget: string, required: false }
       - { name: highlights, label: "“What you'll gain” points", widget: list, required: false }
       - { name: tools, label: Tools & topics, widget: list, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }

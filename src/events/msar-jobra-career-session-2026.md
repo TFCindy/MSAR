@@ -9,8 +9,8 @@ startTime: "17:00"
 endTime: "19:00"
 location: "UR–CST, Muhabura Building, 5th Floor"
 audience: "MSAR members and participating students"
-cover: /images/events/data-skills-certificates/audience.jpg
-coverAlt: "Students seated in an auditorium at UR–CST during an MSAR session"
+cover: /images/events/jobra-career-session-2026/room-wide.jpg
+coverAlt: "A full room of students seated at tables during the MSAR × Jobra Career Development Session"
 poster: /images/events/jobra-career-session-2026/flyer.jpg
 posterAlt: "Event flyer: MSAR × Jobra — Building early work experience that counts. Talent profile onboarding, career insights from Jobra experts and insights from a senior data professional."
 registrationUrl: ""
@@ -51,10 +51,24 @@ highlights:
   - "Career insights from Jobra experts"
   - "Perspectives from a senior data professional"
 featured: true
-gallery: []
+gallery:
+  - { image: /images/events/jobra-career-session-2026/room-wide.jpg, caption: "A full room for the MSAR × Jobra session" }
+  - { image: /images/events/jobra-career-session-2026/presenter-slides.jpg, caption: "Presenting to the participants" }
+  - { image: /images/events/jobra-career-session-2026/facilitator-01.jpg, caption: "Opening the conversation with students" }
+  - { image: /images/events/jobra-career-session-2026/question-01.jpg, caption: "A question from the floor" }
+  - { image: /images/events/jobra-career-session-2026/facilitator-02.jpg, caption: "Students sharing their perspectives" }
+  - { image: /images/events/jobra-career-session-2026/speaker-mic.jpg, caption: "Speaking to the room" }
+  - { image: /images/events/jobra-career-session-2026/question-02.jpg, caption: "Joining the discussion" }
+  - { image: /images/events/jobra-career-session-2026/participants-01.jpg, caption: "Participants following the session" }
+  - { image: /images/events/jobra-career-session-2026/question-03.jpg, caption: "A question from the floor" }
+  - { image: /images/events/jobra-career-session-2026/question-04.jpg, caption: "Sharing a perspective" }
+  - { image: /images/events/jobra-career-session-2026/participants-02.jpg, caption: "In conversation at the tables" }
+  - { image: /images/events/jobra-career-session-2026/group-standing.jpg, caption: "Members and guests at the session" }
 ---
-Practical career growth starts with the experience you build today. This joint session between MSAR and **Jobra** is designed to help mathematics and statistics students take concrete first steps towards the world of work.
+Practical career growth starts with the experience you build today. This joint session between MSAR and **Jobra** was designed to help mathematics and statistics students take concrete first steps towards the world of work.
 
-Participants will be onboarded onto their **Jobra talent profile**, hear **career insights from Jobra experts**, and learn from the journey of a **senior data professional** about how analytical skills translate into real roles.
+The programme was built around onboarding onto the **Jobra talent profile**, **career insights from Jobra experts**, and the journey of a **senior data professional** — how analytical skills translate into real roles.
 
-**Learn. Connect. Grow.** Bring your questions about early careers, internships, and how to present your skills to employers.
+### How the session went
+
+On 17 November 2026, MSAR members filled the room for an interactive evening. Much of the session was a two-way conversation: students took the microphone to ask questions and share their own perspectives on early careers and building work experience. Photos from the evening are below.

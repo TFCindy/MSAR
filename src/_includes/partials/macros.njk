@@ -27,7 +27,7 @@
 <article class="card event-card" data-filter-item data-cat="{{ e.category }}" data-year="{{ e.startDate | year }}"
   data-event-start="{{ e | startISO }}" data-event-end="{{ e | endISO }}" data-status-mode="{{ 'manual' if e.series else (e.status or 'auto') }}" data-reveal>
   <div class="card-media">
-    {% if e.cover %}<img src="{{ e.cover }}" alt="{{ e.coverAlt or '' }}" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px">{% else %}{{ genCover(e) }}{% endif %}
+    {% if e.cover %}<img src="{{ e.cover }}" alt="{{ e.coverAlt or '' }}" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"{% if e.coverPosition %} style="object-position: center {{ e.coverPosition }}"{% endif %}>{% else %}{{ genCover(e) }}{% endif %}
     <div class="media-top">{{ dateBadge(e) }}{{ statusBadge(e) }}</div>
   </div>
   <div class="card-body">
@@ -94,11 +94,11 @@
       <article class="feature-event" data-event-start="{{ e | startISO }}" data-event-end="{{ e | endISO }}" data-status-mode="{{ e.status or 'auto' }}" data-reveal>
         <div class="feature-poster">{% if e.poster %}<img src="{{ e.poster }}" alt="{{ e.posterAlt }}" sizes="(max-width: 900px) 280px, 360px">{% elif e.cover %}<img src="{{ e.cover }}" alt="{{ e.coverAlt }}" sizes="360px">{% endif %}</div>
         <div class="feature-body">
-          <div class="chips"><span class="status status--upcoming" data-status-badge>Upcoming</span><span class="chip">{{ e.category }}</span>{% for p in e.partners %}<span class="chip chip--amber">with {{ p }}</span>{% endfor %}</div>
+          <div class="chips">{{ statusBadge(e) }}<span class="chip">{{ e.category }}</span>{% for p in e.partners %}<span class="chip chip--amber">with {{ p }}</span>{% endfor %}</div>
           <h3><a href="{{ next.url }}" style="text-decoration:none">{{ e.title }}</a></h3>
           <p class="card-text">{{ e.summary }}</p>
           <div class="feature-facts">
-            <div class="fact"><span class="ico">{{ icon('calendar') }}</span><div><small>Date</small><strong>{{ e.startDate | weekday }}, {{ e | eventDateLabel }}</strong></div></div>
+            <div class="fact"><span class="ico">{{ icon('calendar') }}</span><div><small>Date</small><strong>{% if e.dateDisplay or (e.endDate and (e.endDate | isoDate) != (e.startDate | isoDate)) %}{{ e | eventDateLabel }}{% else %}{{ e.startDate | weekday }}, {{ e | eventDateLabel }}{% endif %}</strong></div></div>
             {% if e.startTime %}<div class="fact"><span class="ico">{{ icon('clock') }}</span><div><small>Time</small><strong>{{ e | timeRange }}</strong></div></div>{% endif %}
             <div class="fact"><span class="ico">{{ icon('pin') }}</span><div><small>Venue</small><strong>{{ e.location }}</strong></div></div>
             {% if e.audience %}<div class="fact"><span class="ico">{{ icon('users') }}</span><div><small>For</small><strong>{{ e.audience }}</strong></div></div>{% endif %}
