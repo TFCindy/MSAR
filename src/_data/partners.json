@@ -26,6 +26,15 @@
       "description": "MSAR and Jobra work together to connect students with professional opportunities, career insights, talent profiling, mentorship and industry exposure.",
       "website": "",
       "logo": "/images/partners/jobra.png"
+    },
+    {
+      "name": "Alpha Research Labs",
+      "short": "Alpha Research Labs",
+      "type": "AI research & innovation",
+      "relationship": "MoU partner",
+      "description": "MSAR and Alpha Research Labs signed a Memorandum of Understanding to bridge the gap between mathematical knowledge and its practical application in research, business and technology. The partnership covers learning and capacity building, applied mathematics, an AI to Product Programme, and career development and guidance.",
+      "website": "https://alpharesearchlabs.org/",
+      "logo": "/images/partners/alpha-research-labs.png"
     }
   ]
 }

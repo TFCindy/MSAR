@@ -113,105 +113,42 @@
   /* ---------- home hero: background slideshow ---------- */
   (function () {
     var slider = $("[data-hero-slider]");
-    var controls = $("[data-hero-controls]");
-    if (!slider || !controls) return;
+    if (!slider || reduce) return; // reduced motion: keep the first photo still
     var slides = $$(".hero-slide", slider);
     if (slides.length < 2) return;
     var hero = slider.closest(".hero");
-    var dots = $$("[data-hero-dot]", controls);
-    var toggle = $("[data-hero-toggle]", controls);
-    var captionEl = $("[data-hero-caption]", controls);
-    var countEl = $("[data-hero-count]", controls);
     var DWELL = 7000, FADE = 1700;
-    var current = 0, timer = null, leaveTimer = null, startedAt = 0, remaining = DWELL;
-    var userPaused = reduce, hoverPaused = false, offscreen = false;
-    var halted = function () { return userPaused || hoverPaused || offscreen || document.hidden; };
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-
-    hero.style.setProperty("--hero-dwell", DWELL + "ms");
+    var current = 0, timer = null, leaveTimer = null, offscreen = false;
     hero.style.setProperty("--hero-kb", (DWELL + FADE) + "ms");
-    controls.hidden = false;
-    if (reduce) controls.classList.add("is-static");
 
-    // Warm up the next photos once the page has settled, so cross-fades never show a blank frame
+    // load the remaining photos once the page has settled, so cross-fades never show a blank frame
     window.addEventListener("load", function () {
       slides.forEach(function (sl) { var img = $("img", sl); if (img) img.loading = "eager"; });
     });
 
-    function show(i, fromUser) {
-      i = (i + slides.length) % slides.length;
-      if (i === current) return;
-      var prev = slides[current], next = slides[i];
+    function next() {
+      var prev = slides[current];
+      current = (current + 1) % slides.length;
+      var incoming = slides[current];
       clearTimeout(leaveTimer);
       slides.forEach(function (sl) { sl.classList.remove("is-leaving", "is-intro"); });
       prev.classList.remove("is-active");
       prev.classList.add("is-leaving");
       prev.setAttribute("aria-hidden", "true");
-      next.classList.add("is-active");
-      next.removeAttribute("aria-hidden");
+      incoming.classList.add("is-active");
+      incoming.removeAttribute("aria-hidden");
       leaveTimer = setTimeout(function () { prev.classList.remove("is-leaving"); }, FADE);
-      dots.forEach(function (d, k) {
-        d.classList.toggle("is-done", k < i);
-        if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
-      });
-      // restart the progress animation on the newly current dot
-      var bar = dots[i] && dots[i].firstElementChild;
-      if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
-      if (countEl) countEl.textContent = pad(i + 1) + " / " + pad(slides.length);
-      if (captionEl) {
-        captionEl.classList.add("is-swapping");
-        setTimeout(function () {
-          captionEl.textContent = next.getAttribute("data-caption") || "";
-          captionEl.classList.remove("is-swapping");
-        }, 260);
-      }
-      current = i;
-      remaining = DWELL;
-      if (fromUser) schedule();
     }
-
-    function schedule() {
-      clearTimeout(timer);
-      if (halted()) return;
-      startedAt = Date.now();
-      timer = setTimeout(function () { show(current + 1); schedule(); }, remaining);
+    function play() {
+      clearInterval(timer); timer = null;
+      if (!offscreen && !document.hidden) timer = setInterval(next, DWELL);
     }
-    function hold() {
-      if (timer) { clearTimeout(timer); timer = null; remaining = Math.max(remaining - (Date.now() - startedAt), 400); }
-    }
-    function syncPausedUi() {
-      controls.classList.toggle("is-paused", halted());
-      if (toggle) {
-        toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
-        toggle.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow");
-      }
-    }
-    function pause() { hold(); syncPausedUi(); }
-    function resume() { hold(); syncPausedUi(); schedule(); }
-
-    dots.forEach(function (d) {
-      d.addEventListener("click", function () { show(parseInt(d.getAttribute("data-hero-dot"), 10), true); });
-    });
-    if (toggle) toggle.addEventListener("click", function () {
-      userPaused = !userPaused;
-      if (userPaused) { pause(); } else { controls.classList.remove("is-static"); resume(); }
-    });
-    // pause while the visitor reads or interacts with the controls, and when the tab is hidden
-    controls.addEventListener("mouseenter", function () { hoverPaused = true; pause(); });
-    controls.addEventListener("mouseleave", function () { hoverPaused = false; resume(); });
-    controls.addEventListener("focusin", function () { hoverPaused = true; pause(); });
-    controls.addEventListener("focusout", function (e) { if (!controls.contains(e.relatedTarget)) { hoverPaused = false; resume(); } });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else resume(); });
-    // stop spending effort once the hero has scrolled out of view
+    // rest while the tab is hidden or the hero is scrolled out of view
+    document.addEventListener("visibilitychange", play);
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        offscreen = !entries[0].isIntersecting;
-        if (offscreen) pause(); else resume();
-      }).observe(hero);
+      new IntersectionObserver(function (entries) { offscreen = !entries[0].isIntersecting; play(); }).observe(hero);
     }
-
-    syncPausedUi();
-    schedule();
+    play();
   })();
 
   /* ---------- parallax + scroll-linked effects (one rAF loop) ---------- */

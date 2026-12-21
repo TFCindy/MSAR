@@ -10,21 +10,20 @@ description: "MSAR connects mathematics and statistics students in Rwanda with p
 {%- set next = upcoming[0] -%}
 {%- set recent = collections.events | pastEvents | limit(3) -%}
 {%- set team = collections.team -%}
-{%- set founder = team[0] -%}
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
   {%- set heroSlides = [
-    { src: "/images/hero/members-gathering.jpg", alt: "MSAR members giving a thumbs-up in front of the MSAR logo on a projector screen", caption: "Members' meet-up", pos: "50% 62%" },
-    { src: "/images/hero/classroom-session.jpg", alt: "Students with laptops during an MSAR learning session in a UR–CST classroom", caption: "Peer learning session", pos: "50% 55%" },
-    { src: "/images/events/jobra-career-session-2026/room-wide.jpg", alt: "Participants seated at an MSAR career development session in an innovation hub", caption: "MSAR × Jobra career session", pos: "50% 60%" },
-    { src: "/images/hero/cohort-certificates.jpg", alt: "MSAR Data Skills Training participants holding their certificates in front of an innovation mural", caption: "Data Skills certificate ceremony", pos: "58% 62%" },
-    { src: "/images/events/yearly-dinner-2026/dinner-group.jpg", alt: "MSAR members posing together at the yearly dinner", caption: "MSAR Yearly Dinner 2026", pos: "50% 45%" }
+    { src: "/images/hero/members-gathering.jpg", alt: "MSAR members giving a thumbs-up in front of the MSAR logo on a projector screen", pos: "50% 62%" },
+    { src: "/images/hero/classroom-session.jpg", alt: "Students with laptops during an MSAR learning session in a UR–CST classroom", pos: "50% 55%" },
+    { src: "/images/hero/hero-career-session.jpg", alt: "Participants seated at an MSAR career development session in an innovation hub", pos: "50% 60%" },
+    { src: "/images/hero/hero-cohort-certificates.jpg", alt: "MSAR Data Skills Training participants holding their certificates in front of an innovation mural", pos: "58% 62%" },
+    { src: "/images/hero/hero-yearly-dinner.jpg", alt: "MSAR members posing together at the yearly dinner", pos: "50% 45%" }
   ] -%}
   <div class="hero-media">
     <div class="hero-slides" data-hero-slider data-parallax="0.14">
       {%- for s in heroSlides %}
-      <div class="hero-slide{% if loop.first %} is-active is-intro{% endif %}" style="--pos:{{ s.pos }}" data-caption="{{ s.caption }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      <div class="hero-slide{% if loop.first %} is-active is-intro{% endif %}" style="--pos:{{ s.pos }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
         <img src="{{ s.src }}" alt="{{ s.alt }}" sizes="100vw" {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
       </div>
       {%- endfor %}
@@ -43,18 +42,6 @@ description: "MSAR connects mathematics and statistics students in Rwanda with p
       </div>
       <div class="hero-meta" data-enter style="--d:500">
         <span>Since {{ site.founded }}</span><span>UR–CST, Kigali</span><span>{{ site.stats.items[0].value }}{{ site.stats.items[0].suffix }} members</span><span>{{ site.stats.items[2].value }} alumni</span>
-      </div>
-      <div class="hero-controls" data-hero-controls data-enter style="--d:620" hidden>
-        <button type="button" class="hero-toggle" data-hero-toggle aria-label="Pause slideshow" aria-pressed="false">
-          <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-        </button>
-        <div class="hero-dots" role="group" aria-label="Choose a photo">
-          {%- for s in heroSlides %}
-          <button type="button" class="hero-dot" data-hero-dot="{{ loop.index0 }}" aria-label="Photo {{ loop.index }} of {{ heroSlides | length }}: {{ s.caption }}"{% if loop.first %} aria-current="true"{% endif %}><span></span></button>
-          {%- endfor %}
-        </div>
-        <p class="hero-caption"><span class="hero-count" data-hero-count>01 / 0{{ heroSlides | length }}</span><span data-hero-caption>{{ heroSlides[0].caption }}</span></p>
       </div>
     </div>
   </div>
@@ -206,6 +193,18 @@ description: "MSAR connects mathematics and statistics students in Rwanda with p
     </div>
     <div class="masonry" data-lightbox data-reveal="fade">
       {%- set picks = [
+        ["/images/events/alpha-research-labs-mou-2026/mou-exchange.jpg", "Exchanging the signed Memorandum of Understanding", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/signing-01.jpg", "Signing the MoU", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/team-table-02.jpg", "MSAR members visiting Alpha Research Labs", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/signing-02.jpg", "Signing the MoU", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/discussion-01.jpg", "Discussing the partnership", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/mou-on-screen.jpg", "The MoU on screen at Alpha Research Labs", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/signing-03.jpg", "Both parties signing the agreement", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/discussion-02.jpg", "Conversations around the table", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/team-table-01.jpg", "MSAR members and the Alpha Research Labs team", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/signing-04.jpg", "Finalising the agreement", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/team-table-03.jpg", "Around the table at the lab", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
+        ["/images/events/alpha-research-labs-mou-2026/member-at-work.jpg", "At work in the lab", "alpha-research-labs-mou-2026", "MoU with Alpha Research Labs"],
         ["/images/events/data-skills-certificates/cohort-group-02.jpg", "The Data Skills Training cohort with their certificates", "data-skills-certificate-ceremony", "Certificate Ceremony"],
         ["/images/events/data-skills-training/lab-07.jpg", "Hands-on practice in the lab", "data-skills-training-2026", "Data Skills Training"],
         ["/images/events/gikondo-fellowship/activity-01.jpg", "An interactive fellowship session", "gikondo-fellowship-sessions", "Fellowship — Gikondo"],
@@ -223,20 +222,6 @@ description: "MSAR connects mathematics and statistics students in Rwanda with p
     </div>
   </div>
 </section>
-
-<!-- ============ VOICE ============ -->
-{% if founder %}
-<section class="section section--white" aria-label="A word from our founder">
-  <div class="container founder">
-    <div class="founder-photo" data-reveal="clip"><img src="{{ founder.data.photo }}" alt="Portrait of {{ founder.data.name }}, founder of MSAR" sizes="(max-width: 860px) 90vw, 420px"></div>
-    <figure data-reveal>
-      <blockquote class="quote">{{ founder.data.quote }}</blockquote>
-      <figcaption class="cite"><span><strong>{{ founder.data.name }}</strong><span>{{ founder.data.role }}, MSAR</span></span></figcaption>
-      <a href="/leadership/" class="link-arrow mt-m">Meet the people behind MSAR {{ icon('arrow') }}</a>
-    </figure>
-  </div>
-</section>
-{% endif %}
 
 <!-- ============ PARTNERS ============ -->
 <section class="section section--paper section--tight" aria-labelledby="partners-title">
